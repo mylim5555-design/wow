@@ -59,7 +59,7 @@
         const link = { mobileWebUrl: SITE_URL, webUrl: SITE_URL };
         Kakao.Share.sendDefault({
           objectType: 'feed',
-          content: { title: TITLE, description: DESCRIPTION, imageUrl: IMAGE_URL, link },
+          content: { title: TITLE, description: DESCRIPTION, imageUrl: IMAGE_URL, imageWidth: 941, imageHeight: 426, link },
           buttons: [{ title: BUTTON_TEXT, link }]
         });
       } catch (e) {
