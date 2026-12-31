@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ㅋㅋㅋㅋ</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: #dff1fb; color: #1d2b36; font-family: "Malgun Gothic", sans-serif; text-align: center; }
+  main { padding: 24px; max-width: 420px; }
+  h1 { font-size: 32px; margin: 0 0 8px; }
+  p { font-size: 18px; line-height: 1.6; }
+  svg { width: 220px; max-width: 80%; }
+  button { font-size: 18px; font-weight: bold; padding: 14px 24px; border: 0; border-radius: 10px;
+           background: #fee500; color: #191919; cursor: pointer; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+
+<!-- 친구가 링크를 누르면 보이는 화면 -->
+<main id="prank">
+  <h1>월척이다~!</h1>
+  <p>낚이셨습니다.<br>대신 귀여운 알파카를 드리겠습니다.</p>
+  <svg viewBox="0 0 220 240" fill="#fff" stroke="#1d2b36" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="대충 그린 알파카">
+    <path d="M75 60 L68 28 L90 45 M125 45 L147 28 L140 60"/>
+    <path d="M72 75 Q72 38 108 38 Q144 38 144 75 L142 130 Q190 125 194 160 L190 220 L172 220 L168 190 L112 190 L108 220 L90 220 L84 180 Q70 150 74 110 Z"/>
+    <circle cx="95" cy="74" r="4" fill="#1d2b36"/>
+    <circle cx="122" cy="77" r="4" fill="#1d2b36"/>
+    <path d="M102 92 Q108 98 115 92" fill="none"/>
+  </svg>
+</main>
+
+<!-- 나만 쓰는 화면: 주소 끝에 ?share 를 붙이면 보임 -->
+<main id="share" hidden>
+  <h1>낚시 준비</h1>
+  <p>버튼을 누르고 보낼 친구를 고르세요.</p>
+  <button id="send">카카오톡으로 보내기</button>
+</main>
+
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js"></script>
+<script>
+  // ===== 여기만 고치세요 =====
+  const JS_KEY      = '여기에_JavaScript_키';
+  const SITE_URL    = 'https://mylim5555-design.github.io/wow/';         // 이 파일을 올린 주소
+  const IMAGE_URL   = 'https://mylim5555-design.github.io/wow/card.png'; // 카드에 보일 이미지 주소
+  const TITLE       = '야 이거 봤냐ㅋㅋㅋㅋ';
+  const DESCRIPTION = '나 이거 보고 10분 웃음';
+  const BUTTON_TEXT = '보러 가기';
+  // ==========================
+
+  if (new URLSearchParams(location.search).has('share')) {
+    document.getElementById('prank').hidden = true;
+    document.getElementById('share').hidden = false;
+
+    document.getElementById('send').addEventListener('click', () => {
+      try {
+        if (!Kakao.isInitialized()) Kakao.init(JS_KEY);
+        const link = { mobileWebUrl: SITE_URL, webUrl: SITE_URL };
+        Kakao.Share.sendDefault({
+          objectType: 'feed',
+          content: { title: TITLE, description: DESCRIPTION, imageUrl: IMAGE_URL, link },
+          buttons: [{ title: BUTTON_TEXT, link }]
+        });
+      } catch (e) {
+        alert('오류: ' + e.message);
+      }
+    });
+  }
+</script>
+</body>
+</html>
